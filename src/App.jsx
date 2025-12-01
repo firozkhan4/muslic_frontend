@@ -1,6 +1,6 @@
 import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
 
-//Importing Components
+// Importing Components
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Songs from "./pages/Songs";
@@ -11,13 +11,19 @@ import AudioPlayer from "./utils/AudioPlayer";
 import Register from "./pages/Register";
 import Playlist from "./pages/Playlist";
 
-//Importing Contexts
+// Admin Components
+import AdminLayout from "./pages/admin/AdminLayout";
+import AdminDashboard from "./pages/admin/Dashboard";
+import AdminSongs from "./pages/admin/SongManagement";
+import AdminUpload from "./pages/admin/UploadSong";
+
+// Importing Contexts
 import { SidebarContextState } from "./Context/SibebarContext";
 import { SongContextState } from "./Context/SongContext";
 import { QueueContextState } from "./Context/QueueContex";
 import { FetchContextState } from "./Context/FetchContext";
 
-//General Layout
+// General Layout for Main App
 const Layout = () => {
   return (
     <div className="relative z-0 w-screen">
@@ -26,12 +32,12 @@ const Layout = () => {
           <FetchContextState>
             <Navbar />
             <QueueContextState>
-            <div className="">
-              <Outlet />
-            </div>
-            <div className="">
-              <AudioPlayer />
-            </div>
+              <div className="">
+                <Outlet />
+              </div>
+              <div className="">
+                <AudioPlayer />
+              </div>
             </QueueContextState>
           </FetchContextState>
         </SongContextState>
@@ -40,7 +46,7 @@ const Layout = () => {
   );
 };
 
-//Routing
+// Routing
 const router = createBrowserRouter([
   {
     path: "/",
@@ -76,6 +82,25 @@ const router = createBrowserRouter([
     path: "/register",
     element: <Register />,
   },
+  // Admin Routes
+  {
+    path: "/admin",
+    element: <AdminLayout />,
+    children: [
+      {
+        index: true,
+        element: <AdminDashboard />,
+      },
+      {
+        path: "songs",
+        element: <AdminSongs />,
+      },
+      {
+        path: "upload",
+        element: <AdminUpload />,
+      },
+    ],
+  },
 ]);
 
 const App = () => {
@@ -87,4 +112,5 @@ const App = () => {
     </>
   );
 };
+
 export default App;

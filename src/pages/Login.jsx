@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { Link, useNavigate} from "react-router-dom";
-import {AiOutlineLogin } from 'react-icons/ai'
+import { Link, useNavigate } from "react-router-dom";
+import { AiOutlineLogin } from 'react-icons/ai'
 
 const Login = () => {
   const navigate = useNavigate();
@@ -13,14 +13,9 @@ const Login = () => {
     setInputs((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  let __URL__ ;
-  if ( document.domain === "localhost" ) {
-    __URL__ = "http://localhost:1337";
-  } else {
-    __URL__ = "https://music-player-app-backend-yq0c.onrender.com";
-  }
+  const __URL__ = import.meta.env.VITE_API_URL
 
-  const handleSubmit = async (e) =>{
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const res = await fetch(`${__URL__}/api/v1/auth/login`, {
@@ -28,15 +23,17 @@ const Login = () => {
       headers: {
         "Content-Type": "application/json",
       },
-      body:JSON.stringify(inputs)
-    } )
+      body: JSON.stringify(inputs)
+    })
     const data = await res.json();
 
-    if(data.status === "success"){
+    if (data.status === "success") {
+      console.log(data)
       localStorage.setItem("access_token", data.token);
+      localStorage.setItem("userRole", data.user.role || 'user');
       alert("Login Successful");
       navigate('/')
-    }else{
+    } else {
       alert(data.message || "Something went wrong");
     }
   }
@@ -46,7 +43,7 @@ const Login = () => {
       <form
         className=" bg-white flex flex-col px-5 py-10
       shadow-2xl rounded-xl"
-      onSubmit={handleSubmit}
+        onSubmit={handleSubmit}
       >
         <h1 className="text-center text-purple-800 text-2xl -mt-5 underline underline-offset-2 font-mono">
           Login
@@ -67,7 +64,7 @@ const Login = () => {
             onChange={handleChange}
           />
           <button className="flex justify-center items-center space-x-2 bg-purple-800 text-white py-1 rounded-sm shadow-md hover:bg-purple-900 hover:tracking-wider font-mono">
-            <span>Login</span><AiOutlineLogin/>
+            <span>Login</span><AiOutlineLogin />
           </button>
           <div className="flex justify-center items-center space-x-2">
             <p>Forgot Password?</p>
